@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The input normalization is $\\sum_{i,j,k=0}^1 |t_{ijk}|^2=1$.",
+      "id": "normalized-state",
+      "lean_fragment": "  ∀ ψ : (Fin 3 → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write a three-qubit pure state as $\\psi=\\sum_{i,j,k=0}^1 t_{ijk}\\lvert ijk\\rangle$. For permutations $\\pi,\\rho\\in S_n$, define the polynomial invariant\n$$\nP_{\\pi,\\rho}(\\psi)=\\sum_{i_1,j_1,k_1,\\ldots,i_n,j_n,k_n=0}^1\n\\prod_{r=1}^n t_{i_rj_rk_r}\\,\\overline{t_{i_rj_{\\pi(r)}k_{\\rho(r)}}}.\n$$",
+      "id": "polynomial-invariant",
+      "lean_fragment": "noncomputable def gingrichPolyInvariant {n : ℕ}\n    (σ τ : Equiv.Perm (Fin n)) (ψ : (Fin 3 → Fin 2) → ℂ) : ℂ :=\n  ∑ x : Fin n → (Fin 3 → Fin 2), ∏ r, ψ (x r) * star (ψ ![x r 0, x (σ r) 1, x (τ r) 2])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $I_1=P_{e,(12)}$, $I_2=P_{(12),e}$, $I_3=P_{(12),(12)}$, and let $I_4=P_{(123),(132)}$ be the Kempe invariant. Gingrich proposed\n$$\n\\sigma_{ABC}(\\psi)=3-(I_1(\\psi)+I_2(\\psi)+I_3(\\psi))I_4(\\psi).\n$$",
+      "id": "proposed-sigma-abc",
+      "lean_fragment": "noncomputable def gingrichSigmaABC (ψ : (Fin 3 → Fin 2) → ℂ) : ℂ :=\n  let swap := Equiv.swap (0 : Fin 2) 1\n  let cycle := finRotate 3\n  3 - (gingrichPolyInvariant 1 swap ψ + gingrichPolyInvariant swap 1 ψ +\n      gingrichPolyInvariant swap swap ψ) * gingrichPolyInvariant cycle cycle.symm ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X\\in\\{A,B,C\\}$, write $K_s^{(X)}$ for the operator acting by $K_s$ on qubit $X$ and by the identity on the other two qubits.",
+      "id": "local-action",
+      "lean_fragment": "noncomputable def gingrichLocalOp (j : Fin 3) (A : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) ℂ :=\n  let factors := Function.update (fun _ : Fin 3 => (1 : Matrix (Fin 2) (Fin 2) ℂ)) j A\n  Matrix.of fun x y => ∏ i, factors i (x i) (y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each Kraus operator $K_s$ is a complex $2\\times2$ matrix, and completeness means $\\sum_{s=1}^m K_s^\\dagger K_s=\\mathrm{Id}_2$.",
+      "id": "complete-instrument",
+      "lean_fragment": "    ∀ (j : Fin 3) (n : ℕ) (K : Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n      ∑ k, (K k)ᴴ * K k = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $p_s=\\|K_s^{(X)}\\psi\\|^2$. Does every normalized three-qubit pure state $\\psi$, every choice of $X$, and every finite complete instrument $(K_s)_{s=1}^m$ on $X$ satisfy\n$$\n\\sum_{s:\\,p_s>0} p_s\\,\\sigma_{ABC}\\!\\left(\\frac{K_s^{(X)}\\psi}{\\sqrt{p_s}}\\right)\n\\le \\sigma_{ABC}(\\psi)?\n$$",
+      "id": "outcome-probability-and-normalization",
+      "lean_fragment": "        let v := gingrichLocalOp j (K k) *ᵥ ψ\n        let p := ∑ w, ‖v w‖ ^ 2\n        if p = 0 then 0 else p * (gingrichSigmaABC (((Real.sqrt p)⁻¹ : ℂ) • v)).re) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X\\in\\{A,B,C\\}$, write $K_s^{(X)}$ for the operator acting by $K_s$ on qubit $X$ and by the identity on the other two qubits. Set $p_s=\\|K_s^{(X)}\\psi\\|^2$. Does every normalized three-qubit pure state $\\psi$, every choice of $X$, and every finite complete instrument $(K_s)_{s=1}^m$ on $X$ satisfy\n$$\n\\sum_{s:\\,p_s>0} p_s\\,\\sigma_{ABC}\\!\\left(\\frac{K_s^{(X)}\\psi}{\\sqrt{p_s}}\\right)\n\\le \\sigma_{ABC}(\\psi)?\n$$",
+      "id": "universal-average-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ψ : (Fin 3 → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ (j : Fin 3) (n : ℕ) (K : Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n      ∑ k, (K k)ᴴ * K k = 1 →\n      (∑ k,\n        let v := gingrichLocalOp j (K k) *ᵥ ψ\n        let p := ∑ w, ‖v w‖ ^ 2\n        if p = 0 then 0 else p * (gingrichSigmaABC (((Real.sqrt p)⁻¹ : ℂ) • v)).re) ≤\n      (gingrichSigmaABC ψ).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77808ba1ccbed3bc6bb96ed4e8dd1b9f8f28708f",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the precise average inequality tested in the paper for a normalized three-qubit pure state and any finite complete instrument acting on any one of its qubits.",
+      "credit": "R. M. Gingrich proposed the function in Eq. (31) of arXiv:quant-ph/0106042v2 and reported numerical evidence. The fixed TrureTuring declaration supplies a formal refutation on qubit A.",
+      "motivation": "Gingrich sought a fifth independent entanglement monotone that depends on the Kempe invariant and could strengthen bounds on three-qubit pure-state conversion probabilities.",
+      "statement": "Write a three-qubit pure state as $\\psi=\\sum_{i,j,k=0}^1 t_{ijk}\\lvert ijk\\rangle$. For permutations $\\pi,\\rho\\in S_n$, define the polynomial invariant\n$$\nP_{\\pi,\\rho}(\\psi)=\\sum_{i_1,j_1,k_1,\\ldots,i_n,j_n,k_n=0}^1\n\\prod_{r=1}^n t_{i_rj_rk_r}\\,\\overline{t_{i_rj_{\\pi(r)}k_{\\rho(r)}}}.\n$$\nSet $I_1=P_{e,(12)}$, $I_2=P_{(12),e}$, $I_3=P_{(12),(12)}$, and let $I_4=P_{(123),(132)}$ be the Kempe invariant. Gingrich proposed\n$$\n\\sigma_{ABC}(\\psi)=3-(I_1(\\psi)+I_2(\\psi)+I_3(\\psi))I_4(\\psi).\n$$\n\nFor $X\\in\\{A,B,C\\}$, write $K_s^{(X)}$ for the operator acting by $K_s$ on qubit $X$ and by the identity on the other two qubits. Set $p_s=\\|K_s^{(X)}\\psi\\|^2$. Does every normalized three-qubit pure state $\\psi$, every choice of $X$, and every finite complete instrument $(K_s)_{s=1}^m$ on $X$ satisfy\n$$\n\\sum_{s:\\,p_s>0} p_s\\,\\sigma_{ABC}\\!\\left(\\frac{K_s^{(X)}\\psi}{\\sqrt{p_s}}\\right)\n\\le \\sigma_{ABC}(\\psi)?\n$$",
+      "title": "Gingrich's proposal on the monotonicity of sigma ABC for three-qubit pure states"
+    },
+    "zh": {
+      "contribution": "冻结目标把论文数值检验的平均单调性写为精确命题，量化到每个归一化输入态、任一量子比特及其上任意有限完备测量。",
+      "credit": "R. M. Gingrich 在 arXiv:quant-ph/0106042v2 式（31）提出该函数并报告数值证据。TrureTuring 的固定声明给出量子比特 A 上的形式化否证。",
+      "motivation": "Gingrich 寻找依赖 Kempe 不变量的第五个独立纠缠单调量，希望借此改进三量子比特纯态转换概率的上界。",
+      "statement": "将三量子比特纯态写成 $\\psi=\\sum_{i,j,k=0}^1 t_{ijk}\\lvert ijk\\rangle$。对置换 $\\pi,\\rho\\in S_n$，定义多项式不变量\n$$\nP_{\\pi,\\rho}(\\psi)=\\sum_{i_1,j_1,k_1,\\ldots,i_n,j_n,k_n=0}^1\n\\prod_{r=1}^n t_{i_rj_rk_r}\\,\\overline{t_{i_rj_{\\pi(r)}k_{\\rho(r)}}}.\n$$\n令 $I_1=P_{e,(12)}$、$I_2=P_{(12),e}$、$I_3=P_{(12),(12)}$，并令 $I_4=P_{(123),(132)}$ 为 Kempe 不变量。Gingrich 提议的函数为\n$$\n\\sigma_{ABC}(\\psi)=3-(I_1(\\psi)+I_2(\\psi)+I_3(\\psi))I_4(\\psi).\n$$\n\n对 $X\\in\\{A,B,C\\}$，记 $K_s^{(X)}$ 为在量子比特 $X$ 上施加 $K_s$、在另外两个量子比特上施加恒等算子的算子。令 $p_s=\\|K_s^{(X)}\\psi\\|^2$。对于任意归一化的三量子比特纯态 $\\psi$、任一方 $X$，以及 $X$ 上任意有限完备测量 $(K_s)_{s=1}^m$，下面的平均单调性不等式是否成立？\n$$\n\\sum_{s:\\,p_s>0} p_s\\,\\sigma_{ABC}\\!\\left(\\frac{K_s^{(X)}\\psi}{\\sqrt{p_s}}\\right)\n\\le \\sigma_{ABC}(\\psi)?\n$$",
+      "title": "Gingrich 关于三量子比特纯态中 $\\sigma_{ABC}$ 单调性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083952-702A-GingrichSigmaABCMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The explicit conditional assigns zero contribution to outcomes of probability zero. The empty family cannot meet matrix completeness, and the identity family gives equality.",
+    "correspondence": {
+      "conclusion": "The probability-weighted mean of the proposed function on normalized outcomes is at most its value on the input. Outcomes of probability zero are omitted from the mean.",
+      "correspondence": "In Lean the bits of each copy index three factors, star conjugates the amplitude, the local matrix updates one factor, and the branch scalar is the inverse square root of its probability. The specified invariants are real by copy relabeling.",
+      "definitions": "The amplitude vector is Eq. (7). The two-permutation contraction and the exact four specializations follow Eqs. (8) and (10). The tensor action and its squared norm follow Eqs. (5) and (6).",
+      "hypotheses": "The input has norm one. The party is one of A, B and C. The operation on it consists of finitely many complex two-by-two Kraus matrices whose adjoint products sum to identity.",
+      "reviewer": "site-review-KgWKEXoABPVlItYSTdYg448HTZQdbFsEbt2L7gd9VDo",
+      "scope": "The frozen target tests the specific Eq. (31) function under complete single-party instruments within the three-qubit pure-state system. The paper discusses distinct tasks about conversion probabilities and other monotones.",
+      "source_statement": "Gingrich’s arXiv:quant-ph/0106042v2, §III, manuscript and PDF p. 5, Eq. (31) and its following paragraph, propose the function and report testing the average inequality of §II, p. 2, Eq. (5)."
+    },
+    "dependencies": "The target imports Mathlib and defines the invariant, the candidate function and the local matrix inside the frozen file. The proof reference is a separate use of the fixed TrureTuring negation.",
+    "domains": "The state is a complex amplitude array on three bits, each selected qubit has dimension two, and outcomes form a finite set. The comparison uses real-valued evaluations of the polynomial.",
+    "nonvacuity": "The normalized basis input 000 and the instrument consisting of identity and zero satisfy the hypotheses for every party. They exhibit branch probabilities one and zero.",
+    "preparer": "site-publication-77808ba1ccbed3bc6bb96ed4e8dd1b9f8f28708f",
+    "reviewer": "site-review-KgWKEXoABPVlItYSTdYg448HTZQdbFsEbt2L7gd9VDo",
+    "source_sha256": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23",
+    "target_digest": "bd23d630aa9464337dbb95cf7bd16bce10a62b85b07bf32a3915b722290c5488"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. M. Gingrich"
+    ],
+    "locator": "§III, p. 5, Eq. (31) and the paragraph immediately following it (“and numerical results suggest that it is an EM”). The monotonicity test and the invariants are in §II, p. 2, Eqs. (5)–(6), (8), and (10).",
+    "path": "README.md",
+    "prior_credit": "R. M. Gingrich proposed the function and reported numerical tests in arXiv:quant-ph/0106042v2. The cited TrureTuring theorem gives a formal counterexample using a complete instrument on qubit A.",
+    "revision": "77808ba1ccbed3bc6bb96ed4e8dd1b9f8f28708f",
+    "sha256": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23"
+  },
+  "source_digest": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23",
+  "sources": {
+    "README.md": {
+      "sha256": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n/-- The polynomial invariant of Eq. (8), with qubit order A, B, C. -/\nnoncomputable def gingrichPolyInvariant {n : ℕ}\n    (σ τ : Equiv.Perm (Fin n)) (ψ : (Fin 3 → Fin 2) → ℂ) : ℂ :=\n  ∑ x : Fin n → (Fin 3 → Fin 2), ∏ r, ψ (x r) * star (ψ ![x r 0, x (σ r) 1, x (τ r) 2])\n\n/-- The proposed monotone of Eq. (31), with the permutations of Eq. (10). -/\nnoncomputable def gingrichSigmaABC (ψ : (Fin 3 → Fin 2) → ℂ) : ℂ :=\n  let swap := Equiv.swap (0 : Fin 2) 1\n  let cycle := finRotate 3\n  3 - (gingrichPolyInvariant 1 swap ψ + gingrichPolyInvariant swap 1 ψ +\n      gingrichPolyInvariant swap swap ψ) * gingrichPolyInvariant cycle cycle.symm ψ\n\n/-- Apply a matrix on qubit j and identities on the other qubits. -/\nnoncomputable def gingrichLocalOp (j : Fin 3) (A : Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) ℂ :=\n  let factors := Function.update (fun _ : Fin 3 => (1 : Matrix (Fin 2) (Fin 2) ℂ)) j A\n  Matrix.of fun x y => ∏ i, factors i (x i) (y i)\n\n/-- The inequality of Eq. (5) for the proposed monotone and each of A, B, C. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ψ : (Fin 3 → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →\n    ∀ (j : Fin 3) (n : ℕ) (K : Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n      ∑ k, (K k)ᴴ * K k = 1 →\n      (∑ k,\n        let v := gingrichLocalOp j (K k) *ᵥ ψ\n        let p := ∑ w, ‖v w‖ ^ 2\n        if p = 0 then 0 else p * (gingrichSigmaABC (((Real.sqrt p)⁻¹ : ℂ) • v)).re) ≤\n      (gingrichSigmaABC ψ).re\n",
+    "state": "preparing",
+    "target_digest": "bd23d630aa9464337dbb95cf7bd16bce10a62b85b07bf32a3915b722290c5488"
+  },
+  "target_id": "proposition"
+}
