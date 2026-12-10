@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083952-702A-GingrichSigmaABCMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write a three-qubit pure state as $\\psi=\\sum_{i,j,k=0}^1 t_{ijk}\\lvert ijk\\rangle$. For permutations $\\pi,\\rho\\in S_n$, define the polynomial invariant\n$$\nP_{\\pi,\\rho}(\\psi)=\\sum_{i_1,j_1,k_1,\\ldots,i_n,j_n,k_n=0}^1\n\\prod_{r=1}^n t_{i_rj_rk_r}\\,\\overline{t_{i_rj_{\\pi(r)}k_{\\rho(r)}}}.\n$$\nSet $I_1=P_{e,(12)}$, $I_2=P_{(12),e}$, $I_3=P_{(12),(12)}$, and let $I_4=P_{(123),(132)}$ be the Kempe invariant. Gingrich proposed\n$$\n\\sigma_{ABC}(\\psi)=3-(I_1(\\psi)+I_2(\\psi)+I_3(\\psi))I_4(\\psi).\n$$\n\nFor $X\\in\\{A,B,C\\}$, write $K_s^{(X)}$ for the operator acting by $K_s$ on qubit $X$ and by the identity on the other two qubits. Set $p_s=\\|K_s^{(X)}\\psi\\|^2$. Does every normalized three-qubit pure state $\\psi$, every choice of $X$, and every finite complete instrument $(K_s)_{s=1}^m$ on $X$ satisfy\n$$\n\\sum_{s:\\,p_s>0} p_s\\,\\sigma_{ABC}\\!\\left(\\frac{K_s^{(X)}\\psi}{\\sqrt{p_s}}\\right)\n\\le \\sigma_{ABC}(\\psi)?\n$$",
+          "title": "Gingrich's proposal on the monotonicity of sigma ABC for three-qubit pure states",
+          "value": "The average inequality determines whether this particular function of the Kempe invariant can be used as an entanglement monotone in the paper's approach to upper bounds on conversion probabilities."
+        },
+        "zh": {
+          "statement": "将三量子比特纯态写成 $\\psi=\\sum_{i,j,k=0}^1 t_{ijk}\\lvert ijk\\rangle$。对置换 $\\pi,\\rho\\in S_n$，定义多项式不变量\n$$\nP_{\\pi,\\rho}(\\psi)=\\sum_{i_1,j_1,k_1,\\ldots,i_n,j_n,k_n=0}^1\n\\prod_{r=1}^n t_{i_rj_rk_r}\\,\\overline{t_{i_rj_{\\pi(r)}k_{\\rho(r)}}}.\n$$\n令 $I_1=P_{e,(12)}$、$I_2=P_{(12),e}$、$I_3=P_{(12),(12)}$，并令 $I_4=P_{(123),(132)}$ 为 Kempe 不变量。Gingrich 提议的函数为\n$$\n\\sigma_{ABC}(\\psi)=3-(I_1(\\psi)+I_2(\\psi)+I_3(\\psi))I_4(\\psi).\n$$\n\n对 $X\\in\\{A,B,C\\}$，记 $K_s^{(X)}$ 为在量子比特 $X$ 上施加 $K_s$、在另外两个量子比特上施加恒等算子的算子。令 $p_s=\\|K_s^{(X)}\\psi\\|^2$。对于任意归一化的三量子比特纯态 $\\psi$、任一方 $X$，以及 $X$ 上任意有限完备测量 $(K_s)_{s=1}^m$，下面的平均单调性不等式是否成立？\n$$\n\\sum_{s:\\,p_s>0} p_s\\,\\sigma_{ABC}\\!\\left(\\frac{K_s^{(X)}\\psi}{\\sqrt{p_s}}\\right)\n\\le \\sigma_{ABC}(\\psi)?\n$$",
+          "title": "Gingrich 关于三量子比特纯态中 $\\sigma_{ABC}$ 单调性的猜想",
+          "value": "这一平均单调性不等式决定了论文能否在推导态转换概率上界时，把这个依赖 Kempe 不变量的函数用作纠缠单调量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. M. Gingrich"
+        ],
+        "locator": "§III, p. 5, Eq. (31) and the paragraph immediately following it (“and numerical results suggest that it is an EM”). The monotonicity test and the invariants are in §II, p. 2, Eqs. (5)–(6), (8), and (10).",
+        "path": "README.md",
+        "prior_credit": "R. M. Gingrich proposed the function and reported numerical tests in arXiv:quant-ph/0106042v2. The cited TrureTuring theorem gives a formal counterexample using a complete instrument on qubit A.",
+        "revision": "77808ba1ccbed3bc6bb96ed4e8dd1b9f8f28708f",
+        "sha256": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23"
+      },
+      "state": "preparing",
+      "target_digest": "bd23d630aa9464337dbb95cf7bd16bce10a62b85b07bf32a3915b722290c5488"
+    }
+  }
 }
