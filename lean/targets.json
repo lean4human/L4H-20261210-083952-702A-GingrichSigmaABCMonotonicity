@@ -24,6 +24,30 @@
           "value": "这一平均单调性不等式决定了论文能否在推导态转换概率上界时，把这个依赖 Kempe 不变量的函数用作纠缠单调量。"
         }
       },
+      "review": {
+        "boundary_cases": "The explicit conditional assigns zero contribution to outcomes of probability zero. The empty family cannot meet matrix completeness, and the identity family gives equality.",
+        "correspondence": {
+          "conclusion": "The probability-weighted mean of the proposed function on normalized outcomes is at most its value on the input. Outcomes of probability zero are omitted from the mean.",
+          "correspondence": "In Lean the bits of each copy index three factors, star conjugates the amplitude, the local matrix updates one factor, and the branch scalar is the inverse square root of its probability. The specified invariants are real by copy relabeling.",
+          "definitions": "The amplitude vector is Eq. (7). The two-permutation contraction and the exact four specializations follow Eqs. (8) and (10). The tensor action and its squared norm follow Eqs. (5) and (6).",
+          "hypotheses": "The input has norm one. The party is one of A, B and C. The operation on it consists of finitely many complex two-by-two Kraus matrices whose adjoint products sum to identity.",
+          "reviewer": "site-review-KgWKEXoABPVlItYSTdYg448HTZQdbFsEbt2L7gd9VDo",
+          "scope": "The frozen target tests the specific Eq. (31) function under complete single-party instruments within the three-qubit pure-state system. The paper discusses distinct tasks about conversion probabilities and other monotones.",
+          "source_statement": "Gingrich’s arXiv:quant-ph/0106042v2, §III, manuscript and PDF p. 5, Eq. (31) and its following paragraph, propose the function and report testing the average inequality of §II, p. 2, Eq. (5)."
+        },
+        "dependencies": "The target imports Mathlib and defines the invariant, the candidate function and the local matrix inside the frozen file. The proof reference is a separate use of the fixed TrureTuring negation.",
+        "domains": "The state is a complex amplitude array on three bits, each selected qubit has dimension two, and outcomes form a finite set. The comparison uses real-valued evaluations of the polynomial.",
+        "evidence": {
+          "audit_sha256": "818a9dcdc2dabe70442fdcc88dd6ec30ef0d28d05c49a6d2bf348000cd2566f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "798ffe1a43af82c7261bd7c05a75c23d158c66ef748e34bda99c4dab419b49e4"
+        },
+        "nonvacuity": "The normalized basis input 000 and the instrument consisting of identity and zero satisfy the hypotheses for every party. They exhibit branch probabilities one and zero.",
+        "preparer": "site-publication-77808ba1ccbed3bc6bb96ed4e8dd1b9f8f28708f",
+        "reviewer": "site-review-KgWKEXoABPVlItYSTdYg448HTZQdbFsEbt2L7gd9VDo",
+        "source_sha256": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23",
+        "target_digest": "bd23d630aa9464337dbb95cf7bd16bce10a62b85b07bf32a3915b722290c5488"
+      },
       "source": {
         "authors": [
           "R. M. Gingrich"
@@ -34,7 +58,7 @@
         "revision": "77808ba1ccbed3bc6bb96ed4e8dd1b9f8f28708f",
         "sha256": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd23d630aa9464337dbb95cf7bd16bce10a62b85b07bf32a3915b722290c5488"
     }
   }
