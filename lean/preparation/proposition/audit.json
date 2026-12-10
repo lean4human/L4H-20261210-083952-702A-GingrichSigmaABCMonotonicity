@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalization rules out the zero vector and admits states with vanishing coordinates, including sparse product and entangled states.",
+      "clause": "normalized-state",
+      "conclusion": "This condition supplies the input state for the later inequality, where the right side evaluates the proposed function on ψ before the measurement.",
+      "definitions": "A function Fin 3 → Fin 2 specifies one bit for each of A, B and C. The value ψ w is the coefficient of that basis vector in the expansion of Eq. (7).",
+      "dependencies": "The representation uses complex numbers, finite sums and the complex norm from Mathlib. It requires no independent hypothesis about phase or local unitary class.",
+      "hypotheses": "The README requires the sum of the squared absolute values of all eight amplitudes to equal one. Lean sums the squares of complex norms over exactly the same basis.",
+      "nonvacuity": "The vector with amplitude one at 000 and zero at the seven other coordinates satisfies the normalization and is an admissible input.",
+      "quantifiers": "The English phrase “every normalized three-qubit pure state” ranges over every complex amplitude array with eight coordinates. Lean universally quantifies ψ and then requires the stated normalization.",
+      "scope_and_credit": "The amplitude expansion is Gingrich’s Eq. (7) and the use of normalized states is explained on the same page of arXiv v2. The claim applies to pure three-qubit states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the index tuple type has one empty tuple and the inner empty product has value one. The proposed function only uses n = 2 and n = 3.",
+      "clause": "polynomial-invariant",
+      "conclusion": "The finite contraction defines P_{π,ρ} as a complex number. Lean’s star on a complex amplitude performs the conjugation shown by the overline in the source.",
+      "definitions": "In each factor ψ (x r) retains the full amplitude triple. Its conjugate partner takes A from copy r, B from σ r and C from τ r, as in Eq. (8).",
+      "dependencies": "The definition uses finite sums, finite products, complex conjugation and permutations. Its index coordinates 0, 1 and 2 implement the ordered parties A, B and C.",
+      "hypotheses": "Both permutations are bijections of Fin n. Each of the three bit coordinates in each copy takes the values zero and one. The polynomial itself requires no normalization.",
+      "nonvacuity": "The identity, the two-copy transposition and the three-copy cycles exist on their respective copy sets. Each evaluation on the basis state 000 is one.",
+      "quantifiers": "For each natural copy count n, the two permutations act on the n copies and x runs over all n-tuples of bit triples. Each product has one factor for every copy.",
+      "scope_and_credit": "Gingrich writes this particular invariant in Eq. (8) and cites Linden and Popescu for the polynomial invariants. The source statement uses precisely that contraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conjugation inverts each permutation. The two-copy pairs are self-inverse and simultaneous relabeling by a transposition exchanges the two three-cycles, so all four values are real.",
+      "clause": "proposed-sigma-abc",
+      "conclusion": "The candidate has constant term 3 and subtracts the product of the sum of the three purities with the Kempe invariant I₄, as written in Eq. (31).",
+      "definitions": "The ordered permutation pairs are (e,(12)), ((12),e), ((12),(12)) and ((123),(132)). Lean uses the identity permutation, a swap, and finRotate 3 paired with its inverse.",
+      "dependencies": "The four contractions use gingrichPolyInvariant. The identities for permutation inversion and copy relabeling account for evaluating real parts in the comparison.",
+      "hypotheses": "The polynomial may be evaluated on any vector. The theorem applies it to normalized inputs and to the normalized vectors of positive-probability outcomes.",
+      "nonvacuity": "On the basis product state 000 each invariant equals one, so the formula is defined there and gives the value zero chosen for product states in the paper.",
+      "quantifiers": "All four invariants and the resulting function are evaluated at the same vector. The terms I₁ through I₃ use two copies, while I₄ uses three.",
+      "scope_and_credit": "Gingrich proposed the combination in Eq. (31) and identifies I₄ as Kempe’s invariant after Eq. (10). Section III reports numerical tests and assumes monotonicity in later discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three indexed positions are included. A zero Kraus matrix produces the zero vector, and an identity Kraus matrix gives the original state for any position.",
+      "clause": "local-action",
+      "conclusion": "Multiplying the resulting eight-by-eight tensor product matrix by ψ yields the unnormalized output vector for that outcome, as in Eqs. (5) and (6).",
+      "definitions": "For each basis row and column the matrix entry is a product of three local entries. Function.update replaces the selected identity factor with the chosen Kraus matrix.",
+      "dependencies": "Matrix.of builds the matrix of tensor product entries. Function.update selects the party and finite multiplication multiplies the three scalar entries.",
+      "hypotheses": "The selected factor is a complex two-by-two matrix for a single qubit. The other two factors are the two-by-two identity matrices on their qubits.",
+      "nonvacuity": "A one-outcome instrument consisting of the two-by-two identity acts on each party and leaves any normalized input vector unchanged.",
+      "quantifiers": "The operator is constructed for each of the three possible selected parties. The universal j in Fin 3 ranges over the ordered parties A, B and C.",
+      "scope_and_credit": "The operation is the one-party tensor action in Gingrich’s Eqs. (5) and (6), with the input and output spaces fixed to the three-qubit system of Eq. (31).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is included by the type but completeness is impossible there because zero and identity differ for complex two-by-two matrices.",
+      "clause": "complete-instrument",
+      "conclusion": "Completeness yields total branch probability one on a normalized input and supplies the hypothesis for the universal inequality in the frozen target.",
+      "definitions": "The dagger is the complex conjugate transpose, represented by the ᴴ notation in Lean. The product sums over outcomes and 1 is the two-by-two identity matrix.",
+      "dependencies": "The finite matrix sum, multiplication and conjugate transpose use standard Mathlib matrix operations and match the completeness equation preceding Eq. (5).",
+      "hypotheses": "The family is complete exactly when the sum of Kₛ†Kₛ equals the identity. No positivity, invertibility or diagonality assumption on each Kₛ is needed.",
+      "nonvacuity": "The single identity Kraus matrix is complete. A two-outcome family containing identity and the zero matrix also satisfies completeness.",
+      "quantifiers": "For each choice of party and finite outcome count, K assigns a Kraus matrix to each outcome. The paper-style numbering 1 through m is reindexed by Fin n.",
+      "scope_and_credit": "The paper introduces the completeness condition for an operation on a chosen local space. The frozen target uses that condition for finite instruments acting within one qubit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-probability outcomes contribute zero by the explicit conditional. Normalization by the square root is used only in the other branch, where the square root is positive.",
+      "clause": "outcome-probability-and-normalization",
+      "conclusion": "The contribution of a nonzero branch is its probability times the value of the candidate on its normalized vector. The Lean expression uses the real part of that value.",
+      "definitions": "The weight p is the sum of the squared norms of the coefficients of the unnormalized vector v. Multiplying v by the inverse of the real square root of p gives the normalized branch.",
+      "dependencies": "This clause uses the matrix-vector product, the real square root, scalar multiplication over ℂ, and the real-valuedness of the four specified contractions.",
+      "hypotheses": "The vector is obtained using the tensor action on the chosen qubit. Its squared norm is nonnegative, so the Lean test p ≠ 0 for the contributing branch is equivalent to p > 0.",
+      "nonvacuity": "The identity outcome has probability one for every normalized input, and a zero Kraus outcome has probability zero. Both cases occur in the complete family consisting of identity and zero.",
+      "quantifiers": "For each outcome of the finite complete family, Lean constructs the output vector before determining its weight in the average. Only outcomes of positive probability enter the displayed sum.",
+      "scope_and_credit": "The branch probability and normalized vector are those in Gingrich’s Eqs. (6) and (5), respectively. The positive-probability restriction makes the implicit zero-weight convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard omits impossible branches from the average. An identity-only instrument gives equality, which is permitted by the weak comparison.",
+      "clause": "universal-average-inequality",
+      "conclusion": "The question asks whether the weighted sum is at most the input value. This is Eq. (5) with its sides exchanged and the comparison written using ≤.",
+      "definitions": "The terms on the left are weighted evaluations on normalized outcomes. The right side is the candidate on the original input, with Lean taking the real part on each side.",
+      "dependencies": "The statement uses the three target definitions for the local tensor operator, the contractions and the proposed function, along with finite sums and real comparison.",
+      "hypotheses": "The hypotheses impose input norm one and Kraus completeness. The selected party is an arbitrary element of Fin 3 and each local operator is complex and two-by-two.",
+      "nonvacuity": "The normalization and completeness hypotheses are jointly satisfiable, for example by the basis input 000 and a single identity outcome on any party.",
+      "quantifiers": "The inequality is quantified over every normalized input, every party and every finite complete family on that party. The order of the binders and implications retains those domains.",
+      "scope_and_credit": "The proposed average monotonicity is Gingrich’s question following Eq. (31). The fixed TrureTuring result refutes the qubit A instance, which suffices to negate the universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "798ffe1a43af82c7261bd7c05a75c23d158c66ef748e34bda99c4dab419b49e4",
+  "repository": "lean4human/L4H-20261210-083952-702A-GingrichSigmaABCMonotonicity",
+  "reviewer_operation": "site-review-KgWKEXoABPVlItYSTdYg448HTZQdbFsEbt2L7gd9VDo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the input amplitudes and normalization, both copy permutations and all four distinguished invariants, the product in Eq. (31), every local party, every finite complete Kraus family, the outcome probabilities and normalized branches, the zero-probability convention and the direction of Eq. (5). These account for the full numerical proposal on p. 5 and its definitions on p. 2. The author reports evidence and uses the proposal as an assumption. The independent TrureTuring negation is credited separately.",
+  "source_digest": "fae2bce7e4830817c01a4c0212d7ad99dea47da767a06aa18fd085437e20cb23",
+  "target_id": "proposition"
+}
